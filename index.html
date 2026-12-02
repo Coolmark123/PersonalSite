@@ -1,75 +1,425 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Cai</title>
+<meta name="description" content="Mark Cai works in influencer and creator relations in AI and tech, and makes things in gaming and esports on the side.">
+<meta property="og:title" content="Mark Cai">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://markcai.com/">
+<meta property="og:description" content="Influencer and creator relations in AI and tech. Formerly NVIDIA and Powerspike.">
+<meta property="og:image" content="https://markcai.com/Resources/Mark_Cai_Professional_Photo.jpeg">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,50,500;0,9..144,50,600;0,9..144,50,700;1,9..144,50,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0; --ink: #1c1b19; --muted: #6b675f; --rule: #e2ded4; --tile: #ebe7de; --accent: #2f5233;
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --sans: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  interpolate-size: allow-keywords;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141412; --ink: #ece9e2; --muted: #9a958b; --rule: #2c2b27; --tile: #22211e; --accent: #9cc2a0; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16.5px/1.65 var(--sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .lede, summary h2, #twieg .grid .title {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .15s, color .15s; }
+a:hover { text-decoration-color: currentColor; color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 16px; top: 12px; background: var(--ink); color: var(--bg); padding: 6px 10px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-115029309-2"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-115029309-2');
-        </script>
+.hero { display: grid; grid-template-columns: 1fr 200px; gap: 56px; align-items: start; padding: 80px 0 64px; border-bottom: 1px solid var(--rule); }
+.hero h1 { font-weight: 500; font-size: clamp(56px, 9vw, 92px); line-height: 0.92; letter-spacing: -0.02em; margin: 0 0 28px; }
+.lede { text-wrap: balance; font-weight: 400; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; margin: 0 0 24px; max-width: 30em; }
+.hero p { max-width: 37em; margin: 0 0 14px; }
+.hero p.small { color: var(--muted); font-size: 15px; }
+.portrait { margin: 6px 0 0; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; filter: saturate(.92); }
 
-        <meta charset="utf-8">
-        <title>Mark Cai</title>
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css"
-        integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
-        <link rel="stylesheet" href="style.css">
-    </head>
+details.block { border-bottom: 1px solid var(--rule); }
+details.block > summary { display: grid; grid-template-columns: 300px 1fr 20px; gap: 40px; align-items: center; padding: 30px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+details.block > summary::-webkit-details-marker { display: none; }
+summary h2 { font-weight: 500; font-size: 30px; line-height: 1.1; margin: 0; text-wrap: balance; transition: color .15s; }
+summary:hover h2 { color: var(--accent); }
+.teaser { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.chev { position: relative; width: 14px; height: 14px; justify-self: end; }
+.chev::before, .chev::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 14px; height: 1px; background: var(--ink); transition: transform .25s ease, opacity .25s; }
+.chev::after { transform: rotate(90deg); }
+details[open] > summary .chev::after { transform: rotate(0deg); opacity: 0; }
+details.block::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .35s ease, opacity .3s ease, content-visibility .35s allow-discrete; }
+details.block[open]::details-content { block-size: auto; opacity: 1; }
+details.block > .body { margin-left: 340px; padding: 0 0 64px; }
+.body > p { margin: 0 0 16px; max-width: 38em; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 4px 0 28px; padding: 0; list-style: none; font-size: 14px; font-weight: 500; }
+.links a::after { content: " \2197"; color: var(--muted); font-weight: 400; }
 
-    <body>
-        <div class="container">
-            <div class="row">
-                <div class="col">
-					<br />
-                    <h1>Mark Cai</h1>
-                </div>
-            </div>
-            
-            <hr>
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 20px; }
+.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: var(--tile); margin-bottom: 12px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.card:hover .thumb img { transform: scale(1.03); }
+.card:hover .title { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; margin-bottom: 2px; }
+.title { font-size: 15px; line-height: 1.4; }
+.meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+#twieg .grid .title { font-weight: 400; font-size: 21px; line-height: 1.2; }
 
-            <div class="row">
-                <div class="col">
-                    <p>
-                        Hey there! I'm Mark, an influencer & creator professional in the AI/tech space and occassional content creator in the gaming/esports space. 
-						<br /><br />I recently finished up 4+ years at <a href="https://NVIDIA.com"target="_blank">NVIDIA</a> leading influencer relations in key enterprise & developer areas around agentic/generative AI, open models, working with lots of cool creators. I also learned a thing or two about AI agents and how to use them to make influencer relations more scabale. 
-						<br /><br />Before NVIDIA, I spent 2 years in Esports & Influencer Partnerships at <a href="https://powerspike.tv"target="_blank">Powerspike</a> doing campaigns with brands like Fireball, Verizon, Bose, and more in the gaming & esports space.
-			    			<br /><br /><a href="https://www.youtube.com/channel/UCSrKplPODs4CjH0PUpRELMA"target="_blank">This Week in Esports/Gaming</a> (currently on a bit of a hiatus) is a weekly recap of business news in gaming and esports I created over 7 years ago. Viewers span Riot Games, Tencent, EA, FaZe Clan, Cloud9, Procter & Gamble, Google, Meta, Amazon, Microsoft, and more. You can find each episode on my <a href="https://www.linkedin.com/in/mark-cai/"target="_blank">LinkedIn</a>. I also did a <a href="https://bit.ly/MobileEsportsThesis
-"target="_blank">thesis</a> on if Mobile Esports will be popular in the West, which (spoiler alert) is already happening.
-						<br /><br />In a previous life, I grew my online "<a href="https://youtube.com/coolmark123"target="_blank">Coolmark</a>" on YouTube to 120K+ subs doing a variety of esports/gaming commentating, livestreams, and edutainment videos. 
-						I streamed for a bit on <a href="https://twitch.tv/Coolmark"target="_blank">Twitch</a> to expand my brand.
-						Additionally, I have <a href="https://www.youtube.com/playlist?list=PLDC_J106eLVyJ3XI5fPL7ChtqXqCrQjbA"target="_blank">commentated 40+ esports tournaments</a> for mobile games, with expertise in Critical Ops.
-						<br /><br />I graduated from Arizona State University with Bachelors of Science degrees in Marketing and Computer Information Systems.
-						<br /><br />Outside of work, you can find me enjoy road cycling/running, watching the latest cycling/cooking/gaming/esports content, and finding my latest binge music genre (lately it's been indie pop).
-                    </p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 indent">
-                    <div class="list-group list-group-flush">
-						<br />
-                        <a href="Resources\Public_Resume_Mark_Cai.pdf"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\resume-logo.png"> &nbsp; Resume</a>
-						<a href="https://www.linkedin.com/in/mark-cai"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\linkedin-logo.png"> &nbsp; Linkedin</a>
-                        <a href="https://www.youtube.com/coolmark123"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\youtube-logo.png"> &nbsp; YouTube</a>
-						<a href="https://www.twitch.tv/coolmark"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\twitch-logo.png"> &nbsp; Twitch</a>
-						<a href="https://www.twitter.com/coolmark482"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\X-logo.jpg"> &nbsp; X</a>
-                        <a href="https://www.strava.com/athletes/9427552"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\strava-logo.png"> &nbsp; Strava</a>
-						<a href="https://open.spotify.com/user/1285896216"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\spotify-logo.png"> &nbsp; Spotify</a>
-                        <a href="mailto:mcai75225@gmail.com"target="_blank" class="list-group-item list-group-item-action"><img width=25px src="Resources\gmail-logo.png"> &nbsp; Email</a>
-						<br />
-						<br />
-                    </div>
-                </div>
-                <div class="col-md-6" style="text-align: center;">
-                    <br />
-					<img src="Resources\Mark_Cai_Professional_Photo.jpeg" style="max-height: 375px; border: 1px solid black">
-					<br />
-					<br />
-                </div>
-            </div>
-		<p> Last updated: November 18th 2026 </p>
-        </div>
-    </body>
+dl.facts { display: grid; grid-template-columns: 110px 1fr; gap: 10px 20px; margin: 28px 0 24px; max-width: 38em; font-size: 15px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+.ps-wrap { margin: 8px 0 0; }
+.ps-logo { width: 96px; height: 96px; display: block; mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { .ps-logo { mix-blend-mode: normal; } }
+
+.gallery { margin-top: 32px; display: grid; gap: 10px; }
+.grow { display: flex; gap: 10px; align-items: flex-start; }
+.grow figure { margin: 0; flex: var(--r) 1 0; min-width: 0; }
+.grow img { width: 100%; height: auto; display: block; border-radius: 3px; background: var(--tile); }
+
+.contact { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 32px; max-width: 34em; }
+.contact li { padding: 8px 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+.contact a { text-decoration: none; }
+
+footer { padding: 40px 0 56px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 0 44px; }
+  .portrait { order: -1; width: 112px; margin: 0; }
+  details.block > summary { grid-template-columns: 1fr 20px; gap: 4px 16px; padding: 24px 0; }
+  details.block > summary h2 { grid-column: 1; }
+  details.block > summary .teaser { grid-column: 1; grid-row: 2; }
+  details.block > summary .chev { grid-column: 2; grid-row: 1 / span 2; }
+  details.block > .body { margin-left: 0; padding-bottom: 48px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 20px; }
+  .grid { gap: 22px 14px; }
+  .title { font-size: 14px; }
+  #twieg .grid .title { font-size: 18px; }
+  .grow.g2 { flex-direction: column; }
+  .grow.g2 figure { width: 100%; flex: none; }
+  .contact { columns: 1; }
+  dl.facts { grid-template-columns: 1fr; gap: 0; }
+  dl.facts dd { margin-bottom: 12px; }
+  summary h2 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<main id="main">
+<section class="hero" aria-label="Introduction">
+  <div>
+    <h1>Mark Cai</h1>
+    <p class="lede">I work with creators in AI and tech, and make things in gaming and esports on the side.</p>
+    <p>I recently finished 4+ years at <a href="https://www.nvidia.com" target="_blank" rel="noopener">NVIDIA</a>, leading influencer relations for enterprise and developer audiences in agentic and generative AI and open models. I also learned a thing or two about using AI agents to make influencer relations more scalable.</p>
+    <p>Before that, I spent 2 years on esports and influencer partnerships at <a href="https://powerspike.tv" target="_blank" rel="noopener">Powerspike</a>. I also grew my YouTube channel <a href="https://youtube.com/coolmark123" target="_blank" rel="noopener">Coolmark</a> to 120K+ subscribers and commentated 40+ mobile esports tournaments.</p>
+    <p class="small">I&rsquo;m based in San Francisco, California</p>
+  </div>
+  <figure class="portrait"><img src="assets/img/portrait.jpg" alt="Portrait of Mark Cai smiling, wearing a navy suit and light blue tie, outdoors in front of greenery" width="520" height="520"></figure>
+</section>
+
+<div class="sections">
+<details class="block" id="nvidia">
+  <summary><h2>NVIDIA</h2><span class="teaser">Influencer relations, 4+ years</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <p>Creator partnerships for NVIDIA&rsquo;s enterprise and developer audiences: agentic AI, open models, and accelerated data science. A selection of the work:</p>
+    <ul class="grid">
+<li><a class="card" href="https://www.youtube.com/watch?v=qV_K0nTF6gY" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/qV_K0nTF6gY/hqdefault.jpg" alt="Thumbnail: This was a data center a year ago… Now it&#x27;s on my desk" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Alex Ziskind</span>
+  <span class="title">This was a data center a year ago… Now it&#x27;s on my desk</span>
+  <span class="meta">2026</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7408149001507680256" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/nvidia-nemotron-3.jpg" alt="Thumbnail: On NVIDIA&#x27;s Nemotron 3 open-weight models" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="kicker">Sebastian Raschka</span>
+  <span class="title">On NVIDIA&#x27;s Nemotron 3 open-weight models</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7397827862843731968" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/nvidia-models-free.jpg" alt="Thumbnail: NVIDIA just made their best AI models free" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="kicker">Paolo Perrone</span>
+  <span class="title">NVIDIA just made their best AI models free</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=Lqd2EuJwOuw" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/Lqd2EuJwOuw/hqdefault.jpg" alt="Thumbnail: Deep Dive into Nvidia&#x27;s DGX Spark GB10" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Level1Techs</span>
+  <span class="title">Deep Dive into Nvidia&#x27;s DGX Spark GB10</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.instagram.com/harpercarrollai/reel/DMfcgY9xlce" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/ai-reasoning-models.jpg" alt="Thumbnail: AI reasoning models, explained" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="kicker">Harper Carroll</span>
+  <span class="title">AI reasoning models, explained</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7350761983593385984" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/nvidia-nemo-retriever.jpg" alt="Thumbnail: NVIDIA open-sources NeMo Retriever" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="kicker">Bhavishya Pandit</span>
+  <span class="title">NVIDIA open-sources NeMo Retriever</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.datacamp.com/podcast/accelerating-data-science" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/accelerating-data-science.jpg" alt="Thumbnail: Accelerating Data Science with Nick Becker (NVIDIA) and Dan Hannah (SES AI)" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="kicker">DataCamp · DataFramed #304</span>
+  <span class="title">Accelerating Data Science with Nick Becker (NVIDIA) and Dan Hannah (SES AI)</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=K1ASqnuVlAA" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/K1ASqnuVlAA/hqdefault.jpg" alt="Thumbnail: Data Science Gamechanger?" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Rob Mulla</span>
+  <span class="title">Data Science Gamechanger?</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=5ZiHU-4qGh8" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/5ZiHU-4qGh8/hqdefault.jpg" alt="Thumbnail: Nvidia, Google And Some WILD AI Video Technology" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Matt Wolfe</span>
+  <span class="title">Nvidia, Google And Some WILD AI Video Technology</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=AOL0RIZxJF0" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/AOL0RIZxJF0/hqdefault.jpg" alt="Thumbnail: LIVE from GTC: DGX Spark Insides First Look" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Latent Space</span>
+  <span class="title">LIVE from GTC: DGX Spark Insides First Look</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7308113310359433218" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/cuml-scikit-learn.jpg" alt="Thumbnail: cuML speeds up scikit-learn on GPUs with no code changes" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="kicker">Josh Starmer · StatQuest</span>
+  <span class="title">cuML speeds up scikit-learn on GPUs with no code changes</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=1Oqt4zzxjTU" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/1Oqt4zzxjTU/hqdefault.jpg" alt="Thumbnail: NVIDIA CEO Jensen Huang Leaves Everyone SPEECHLESS (GTC Supercut)" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Ticker Symbol: YOU</span>
+  <span class="title">NVIDIA CEO Jensen Huang Leaves Everyone SPEECHLESS (GTC Supercut)</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=7ARBJQn6QkM" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/7ARBJQn6QkM/hqdefault.jpg" alt="Thumbnail: How NVIDIA&#x27;s Jensen Huang Wants to be Remembered" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Cleo Abram</span>
+  <span class="title">How NVIDIA&#x27;s Jensen Huang Wants to be Remembered</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=Z_DR1_zhmCU" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/Z_DR1_zhmCU/hqdefault.jpg" alt="Thumbnail: NVIDIA CEO Jensen Huang on Robotics, AI, And The Next Big Emerging Technologies" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Tiff In Tech</span>
+  <span class="title">NVIDIA CEO Jensen Huang on Robotics, AI, And The Next Big Emerging Technologies</span>
+  <span class="meta">2025</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=5334hH28Fe4" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/5334hH28Fe4/hqdefault.jpg" alt="Thumbnail: Nvidia RTX A1000: This Teensy Tiny GPU Packs A Punch for AI and Business Apps" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Level1Techs</span>
+  <span class="title">Nvidia RTX A1000: This Teensy Tiny GPU Packs A Punch for AI and Business Apps</span>
+  <span class="meta">2024</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=XyUW05gMfDc" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/XyUW05gMfDc/hqdefault.jpg" alt="Thumbnail: Processing 100+ GBs Of Data In Seconds Using Polars GPU Engine" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Krish Naik</span>
+  <span class="title">Processing 100+ GBs Of Data In Seconds Using Polars GPU Engine</span>
+  <span class="meta">2024</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=odEnRBszBVI" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/odEnRBszBVI/hqdefault.jpg" alt="Thumbnail: Nvidia&#x27;s Breakthrough AI Chip Defies Physics (GTC Supercut)" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Ticker Symbol: YOU</span>
+  <span class="title">Nvidia&#x27;s Breakthrough AI Chip Defies Physics (GTC Supercut)</span>
+  <span class="meta">2024</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=pPStdjuYzSI" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/pPStdjuYzSI/hqdefault.jpg" alt="Thumbnail: Nvidia CUDA in 100 Seconds" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Fireship</span>
+  <span class="title">Nvidia CUDA in 100 Seconds</span>
+  <span class="meta">2024</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=9KsJRyZJ0vo" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/9KsJRyZJ0vo/hqdefault.jpg" alt="Thumbnail: Much Faster Pandas with cuDF GPU Processing" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Python Simplified</span>
+  <span class="title">Much Faster Pandas with cuDF GPU Processing</span>
+  <span class="meta">2023</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=wodPxsd4txs" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/wodPxsd4txs/hqdefault.jpg" alt="Thumbnail: Making a Digital Earth" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="kicker">Cleo Abram</span>
+  <span class="title">Making a Digital Earth</span>
+  <span class="meta">2023</span>
+</a></li>
+    </ul>
+  </div>
+</details>
+<details class="block" id="powerspike">
+  <summary><h2>Powerspike</h2><span class="teaser">Esports &amp; influencer partnerships, 2 years</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <p>Ran influencer campaigns end to end across gaming and esports, adding up to $650K+ in brand deals.</p>
+    <dl class="facts">
+      <dt>Brands</dt><dd>Bose, Verizon, Fireball, Norton, Mavix</dd>
+      <dt>Creators</dt><dd>Ludwig, Mizkif, DrLupo, Scump</dd>
+      <dt>Orgs</dt><dd>Cloud9, Misfits, Tribe Gaming</dd>
+    </dl>
+    <p class="ps-wrap"><a href="https://powerspike.tv" target="_blank" rel="noopener"><img class="ps-logo" src="assets/img/powerspike.png" alt="Powerspike" width="96" height="96"></a></p>
+  </div>
+</details>
+<details class="block" id="twieg">
+  <summary><h2>This Week in Esports &amp; Gaming</h2><span class="teaser">Weekly business news recaps on gaming, esports, and creators</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <p>A weekly recap of business news in gaming and esports that I started over 7 years ago. It grew to 15K+ followers and 250K+ monthly impressions on LinkedIn, watched by people at Riot Games, Tencent, EA, FaZe Clan, Cloud9, Procter &amp; Gamble, Google, Meta, Amazon, and Microsoft.</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/mark-cai/" target="_blank" rel="noopener">Every episode on LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/channel/UCSrKplPODs4CjH0PUpRELMA" target="_blank" rel="noopener">YouTube channel</a></li>
+      <li><a href="https://bit.ly/MobileEsportsThesis" target="_blank" rel="noopener">My thesis on mobile esports in the West</a></li>
+    </ul>
+    <ul class="grid">
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7164981901894561792/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-esports-arena.jpg" alt="Episode thumbnail: An esports arena" width="640" height="360"></span>
+  <span class="title">Week of Feb 12, 2024</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7159908461986598912/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-blizzard.jpg" alt="Episode thumbnail: Blizzard Entertainment" width="640" height="360"></span>
+  <span class="title">Week of Jan 29, 2024</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7152139747304325120/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-on-camera-blue.jpg" alt="Mark on camera in glasses and a bright blue t-shirt, with the This Week in esports &amp; gaming title card beside him" width="640" height="360"></span>
+  <span class="title">Week of Jan 8, 2024</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7106343442108096512/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-on-camera-dark.jpg" alt="Mark on camera in glasses and a dark shirt, with the This Week in esports &amp; gaming title card beside him" width="640" height="360"></span>
+  <span class="title">Week of Sep 4, 2023</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7071115882109816832/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-layoffs-nintendo.jpg" alt="Episode thumbnail: Layoffs and executive changes at Nintendo, FaZe and others" width="640" height="360"></span>
+  <span class="title">Week of May 29, 2023</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7063498195770753025/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-riot-ceo.jpg" alt="Episode thumbnail: Riot Games new CEO" width="640" height="360"></span>
+  <span class="title">Week of May 8, 2023</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7050807061256802305/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-on-camera-studio.jpg" alt="Mark on camera in a bedroom studio setup, wearing glasses and a dark jacket, with the This Week in esports &amp; gaming title card beside him" width="640" height="360"></span>
+  <span class="title">Week of Apr 3, 2023</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7045726082192322560/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-layoffs-playvs.jpg" alt="Episode thumbnail: Layoffs at PlayVS, Twitch and Gamurs" width="640" height="360"></span>
+  <span class="title">Week of Mar 20, 2023</span>
+</a></li>
+<li><a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7028006824582815744/" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/twieg-layoffs-apex.jpg" alt="Episode thumbnail: Layoffs and cancelations: Apex Legends Mobile, Battlefield Mobile and others" width="640" height="360"></span>
+  <span class="title">Week of Jan 30, 2023</span>
+</a></li>
+    </ul>
+  </div>
+</details>
+<details class="block" id="coolmark">
+  <summary><h2>Coolmark &amp; Esports Commentating</h2><span class="teaser">YouTube, Twitch, and live tournaments</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <p>I grew Coolmark from zero to 120K+ subscribers and 5M monthly impressions with Critical Ops guides, tournament broadcasts, and livestreams, with brand partners including Activision, RedMagic, ViteRamen, Herman Miller, and Aukey.</p>
+    <p>On the mic, I did play-by-play for 40+ esports tournaments in mobile shooters like Critical Ops, Bullet Force, and Modern Combat, which drew 2M+ views over three years.</p>
+    <ul class="links">
+      <li><a href="https://youtube.com/coolmark123" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLDC_J106eLVyJ3XI5fPL7ChtqXqCrQjbA" target="_blank" rel="noopener">Tournament playlist</a></li>
+      <li><a href="https://twitch.tv/Coolmark" target="_blank" rel="noopener">Twitch</a></li>
+    </ul>
+    <ul class="grid">
+<li><a class="card" href="https://www.youtube.com/watch?v=l4HYFrVGgdY" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/l4HYFrVGgdY/hqdefault.jpg" alt="Mark in headphones and glasses looking into the camera, with a Critical Ops match behind him" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">A Very Calm Mark - Critical Ops Season 6 Ranked</span>
+  <span class="meta">2022</span>
+</a></li>
+<li><a class="card" href="https://youtu.be/Hx2Rt6CniIc" target="_blank" rel="noopener">
+  <span class="thumb"><img src="assets/img/coolmark-commentating.jpg" alt="Mark, labeled Coolmark, commentating on a Critical Ops Esports Circuit Season 3 broadcast" width="640" height="360" loading="eager" decoding="async"></span>
+  <span class="title">Critical Ops Esports Circuit S3, NA Grand Finals</span>
+  <span class="meta">2021</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=E24dkjanc7M" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/E24dkjanc7M/hqdefault.jpg" alt="Mark in gaming headphones and glasses, mouth open in surprise, with a Critical Ops match behind him" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">I can&#x27;t believe this keeps happening</span>
+  <span class="meta">2021</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=HTHXol9K7qE" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/HTHXol9K7qE/hqdefault.jpg" alt="Mark wearing headphones and glasses looking at the camera, over a Critical Ops match" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">CLASSIC</span>
+  <span class="meta">2021</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=_lD6kPj5G6I" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/_lD6kPj5G6I/hqdefault.jpg" alt="YouTube thumbnail: Critical Ops League Europe Grand Finals" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">Critical Ops League Europe Grand Finals: REIGN vs. Nameless</span>
+  <span class="meta">2020</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=jdEDxU0BCiU" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/jdEDxU0BCiU/hqdefault.jpg" alt="YouTube thumbnail: AK-47 Tutorial, Tips, and Tricks" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">AK-47 Tutorial, Tips, and Tricks</span>
+  <span class="meta">2020</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=_5b1XQ4HkT0" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/_5b1XQ4HkT0/hqdefault.jpg" alt="YouTube thumbnail: Critical Ops Revival Grand Finals" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">Critical Ops Revival Grand Finals: Dynamic Gaming vs. Capo</span>
+  <span class="meta">2019</span>
+</a></li>
+<li><a class="card" href="https://youtu.be/RdOgt0QNb8c" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/RdOgt0QNb8c/hqdefault.jpg" alt="YouTube thumbnail: Top 5 Tips to Improve Your Aim in Critical Ops" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">Top 5 Tips to Improve Your Aim in Critical Ops</span>
+  <span class="meta">2019</span>
+</a></li>
+<li><a class="card" href="https://www.youtube.com/watch?v=Ks1RrjWppTU" target="_blank" rel="noopener">
+  <span class="thumb"><img src="https://i.ytimg.com/vi/Ks1RrjWppTU/hqdefault.jpg" alt="YouTube thumbnail: Amazon Mobile Masters LAN" width="640" height="360" loading="lazy" decoding="async"></span>
+  <span class="title">Amazon Mobile Masters LAN: Critical Ops Group Stage</span>
+  <span class="meta">2018</span>
+</a></li>
+    </ul>
+  </div>
+</details>
+<details class="block" id="offclock">
+  <summary><h2>Off the clock</h2><span class="teaser">Cycling, running, indie pop</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <p>I studied Marketing and Computer Information Systems at Arizona State University.</p>
+    <p>Outside of work I&rsquo;m usually road cycling or running, watching cycling, cooking, gaming, and esports content, or looking for my next binge music genre. Lately it&rsquo;s been indie pop.</p>
+    <div class="gallery"><div class="grow"><figure style="--r:0.6666666666666666"><img src="assets/img/offclock-marathon.jpg" alt="Mark running a city marathon, in a race bib reading Mark 1345, smiling as he passes spectators" width="800" height="1200" loading="lazy" decoding="async"></figure><figure style="--r:1.2232415902140672"><img src="assets/img/offclock-cycling.jpg" alt="Mark road cycling in a helmet and race bib 533 on a forest road lined with tall trees" width="1200" height="981" loading="lazy" decoding="async"></figure></div><div class="grow g2"><figure style="--r:1.5"><img src="assets/img/offclock-desert.jpg" alt="Mark trail running through the Arizona desert, surrounded by saguaro cacti" width="1200" height="800" loading="lazy" decoding="async"></figure><figure style="--r:1.5"><img src="assets/img/offclock-road-race.jpg" alt="Mark running a road race wearing bib 3722" width="1200" height="800" loading="lazy" decoding="async"></figure></div></div>
+  </div>
+</details>
+<details class="block" id="contact">
+  <summary><h2>Contact me</h2><span class="teaser">Resume, LinkedIn, YouTube, and more</span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <ul class="contact">
+      <li><a href="Resources/Public_Resume_Mark_Cai.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><a href="https://www.linkedin.com/in/mark-cai" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/coolmark123" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.twitch.tv/coolmark" target="_blank" rel="noopener">Twitch</a></li>
+      <li><a href="https://www.twitter.com/coolmark482" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.strava.com/athletes/9427552" target="_blank" rel="noopener">Strava</a></li>
+      <li><a href="https://open.spotify.com/user/1285896216" target="_blank" rel="noopener">Spotify</a></li>
+      <li><a href="mailto:mcai75225@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</details>
+</div>
+</main>
+
+<footer>
+  <span>&copy; 2026 Mark Cai</span>
+  <span>Last updated December 2, 2026</span>
+</footer>
+</div>
+</body>
 </html>
-
